@@ -1,27 +1,23 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Models\Event;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreEventRequest;
+use App\Http\Resources\EventResource;
 
 class EventController extends Controller
 {
     public function index()
     {
-        return Event::where('event_date', '>', now())->get();
+        $events = Event::where('event_date', '>', now())->get();
+        return EventResource::collection($events);
     }
 
-    public function store(Request $request)
+    public function store(StoreEventRequest $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'event_date' => 'required|date',
-            'ticket_price' => 'required|numeric|min:0',
-            'total_tickets' => 'required|integer|min:1',
-        ]);
-
         $event = Event::create([
             'title' => $request->title,
             'description' => $request->description,
@@ -32,6 +28,6 @@ class EventController extends Controller
             'created_by' => $request->user()?->id ?? 1,
         ]);
 
-        return response()->json($event, 201);
-}
+        return new EventResource($event);
+    }
 }

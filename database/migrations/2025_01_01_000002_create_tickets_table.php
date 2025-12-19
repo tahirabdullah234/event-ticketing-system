@@ -10,12 +10,15 @@ return new class extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('event_id')->constrained();
-            $table->foreignId('user_id')->nullable()->constrained();
+            $table->unsignedBigInteger('event_id');
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->string('purchase_reference')->unique();
             $table->string('status')->default('active');
             $table->decimal('price_paid', 8, 2);
             $table->timestamps();
+
+            $table->foreign('event_id')->references('id')->on('events');
+            $table->foreign('user_id')->references('id')->on('users');
         });
     }
 

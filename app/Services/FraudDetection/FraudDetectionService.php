@@ -23,6 +23,11 @@ class FraudDetectionService
 
     public function check(Request $request): FraudCheckResult
     {
+        return $this->performChecks($request);
+    }
+
+    private function performChecks(Request $request): FraudCheckResult
+    {
         foreach ($this->checks as $check) {
             $result = $check->check($request);
 

@@ -10,12 +10,14 @@ return new class extends Migration
     {
         Schema::create('fraud_attempts', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->string('ip_address')->nullable();
             $table->string('reason');
             $table->json('details')->nullable();
             $table->timestamp('detected_at');
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users');
         });
     }
 

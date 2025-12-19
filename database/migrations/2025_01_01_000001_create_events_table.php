@@ -17,8 +17,10 @@ return new class extends Migration
             $table->integer('total_tickets');
             $table->integer('available_tickets');
             $table->boolean('is_sold_out')->default(false);
-            $table->foreignId('created_by')->constrained('users');
+            $table->unsignedBigInteger('created_by');
             $table->timestamps();
+
+            $table->foreign('created_by')->references('id')->on('users');
         });
     }
 
