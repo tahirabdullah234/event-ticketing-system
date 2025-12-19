@@ -1,0 +1,63 @@
+@baseUrl = http://127.0.0.1:8000/api
+
+### 1. Register User
+POST {{baseUrl}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password"
+}
+
+### 2. Login User
+POST {{baseUrl}}/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "john@example.com",
+    "password": "password"
+}
+
+### 3. List Events
+GET {{baseUrl}}/events
+Accept: application/json
+
+### 4. Create Event (Requires Auth)
+POST {{baseUrl}}/events
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer <replace_with_your_access_token>
+
+{
+    "title": "New Music Festival",
+    "description": "Live music and food.",
+    "event_date": "2025-12-31 20:00:00",
+    "ticket_price": 75.00,
+    "total_tickets": 100
+}
+
+### 5. Purchase Ticket (Requires Auth)
+# Replace '1' with the actual Event ID from step 3
+POST {{baseUrl}}/events/1/purchase
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer <replace_with_your_access_token>
+
+{
+    "quantity": 1
+}
+
+### 6. TEST FRAUD: Velocity Check (Requires Auth)
+# Send this request 6+ times RAPIDLY to trigger '403 Transaction limit exceeded'.
+# Make sure to update the token here too!
+POST {{baseUrl}}/events/1/purchase
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer <replace_with_your_access_token>
+
+{
+    "quantity": 1
+}
